@@ -1,0 +1,524 @@
+
+/*-------CONFIGURAÇÕES GERAIS-------*/
+
+body {
+    min-height: 100vh;
+    background-color: #080808;
+    color: #f5f5f5;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px;
+}
+
+
+/*-------MOLDURA-------*/
+
+.moldura {
+    width: 100%;
+    max-width: 1600px;
+    min-height: 750px;
+    background-color: #111111;
+    border: 1px solid #454545;
+    border-radius: 28px;
+    overflow: hidden;
+}
+
+
+/*-------CABEÇALHO-------*/
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+}
+
+
+/*-------LOGO-------*/
+
+.logo {
+    width: 40px;
+    height: 40px;
+    border: 1px solid #aaaaaa;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #eeeeee;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 16px;
+}
+
+
+/*-------MENU-------*/
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+nav a {
+    color: #dddddd;
+    text-decoration: none;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+}
+
+nav a:hover {
+    color: #ffffff;
+}
+
+
+/*-------CONTEÚDO PRINCIPAL-------*/
+
+main {
+    padding: 16px 6% 40px;
+}
+
+
+/*-------TÍTULO-------*/
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 40px;
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 35px;
+    color: #eeeeee;
+}
+
+
+/*-------GRID DOS CARDS-------*/
+
+.cards-inicio {
+    display: grid;
+
+    /* Duas colunas de tamanhos iguais */
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 30px;
+
+    width: 100%;
+    margin: 0 auto;
+}
+
+
+/*-------CARDS-------*/
+
+.card-inicio {
+    position: relative;
+
+    height: 480px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+    border: 1px solid #454545;
+
+    text-decoration: none;
+    color: white;
+}
+
+
+/*-------IMAGENS-------*/
+
+.card-inicio img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transition: transform 0.5s ease;
+}
+
+
+/*-------EFEITO DE ZOOM-------*/
+
+.card-inicio:hover img {
+    transform: scale(1.12);
+}
+
+
+/*-------CONTEÚDO DOS CARDS-------*/
+
+.conteudo-card {
+    position: absolute;
+
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    padding: 25px;
+
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.9)
+    );
+}
+
+
+/*-------TEXTOS DOS CARDS-------*/
+
+.conteudo-card span {
+    color: orange;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.conteudo-card h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.conteudo-card p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.conteudo-card strong {
+    display: inline-block;
+    color: orange;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+
+/*-------EFEITO AO PASSAR O MOUSE-------*/
+
+.card-inicio:hover {
+    border-color: #888888;
+}
+
+
+/*-------ACESSIBILIDADE-------*/
+
+.card-inicio:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+}
+
+
+/*-------RESPONSIVIDADE-------*/
+
+@media (max-width: 768px) {
+
+    .cards-inicio {
+        grid-template-columns: 1fr;
+    }
+
+    .card-inicio {
+        height: 400px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+}
+
+
+/*-------TELAS PEQUENAS-------*/
+
+@media (max-width: 600px) {
+
+    .moldura {
+        min-height: 750px;
+    }
+
+    header {
+        padding: 20px 5%;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+
+    nav a {
+        font-size: 8px;
+    }
+
+    main {
+        padding: 20px 5% 35px;
+    }
+
+    .card-inicio {
+        height: 350px;
+    }
+
+    .conteudo-card h2 {
+        font-size: 25px;
+    }
+
+}
+
+/*-------CARROSSEL DE FOTOGRAFIAS-------*/
+
+.carrossel {
+    width: 100%;
+    max-width: 1050px;
+    height: 480px;
+    margin: 0 auto;
+
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+
+    border: 1px solid #454545;
+    border-radius: 12px;
+    background-color: #080808;
+
+    scrollbar-width: none;
+}
+
+.carrossel::-webkit-scrollbar {
+    display: none;
+}
+
+
+/*-------TRILHO-------*/
+
+.carrossel-trilho {
+    display: flex;
+    height: 100%;
+}
+
+
+/*-------FOTOGRAFIAS-------*/
+
+.carrossel-slide {
+    position: relative;
+    flex: 0 0 100%;
+    height: 100%;
+    overflow: hidden;
+
+    scroll-snap-align: start;
+}
+
+.carrossel-slide img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.carrossel-slide:hover img {
+    transform: scale(1.03);
+}
+
+
+/*-------LEGENDAS-------*/
+
+.legenda-foto {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 35px;
+    box-sizing: border-box;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0, 0, 0, 0.85)
+    );
+
+    color: white;
+}
+
+.legenda-foto span {
+    color: #eeeeee;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.legenda-foto h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    margin: 10px 0 0;
+}
+
+
+/*-------SETAS-------*/
+
+.seta-carrossel {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 50%;
+
+    background: rgba(0,0,0,0.45);
+    color: white;
+
+    text-decoration: none;
+    font-size: 16px;
+
+    transition: 0.3s;
+}
+
+.seta-carrossel:hover {
+    background: white;
+    color: black;
+}
+
+.anterior {
+    left: 20px;
+}
+
+.proximo {
+    right: 20px;
+}
+
+
+/*-------INDICADORES-------*/
+
+.indicadores {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.indicador {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #555555;
+    transition: 0.3s;
+}
+
+.indicador:hover {
+    background-color: white;
+}
+
+.indicador.ativo {
+    width: 25px;
+    border-radius: 10px;
+    background-color: white;
+}
+
+
+/*-------TEXTO INFERIOR-------*/
+
+.texto-carrossel {
+    text-align: center;
+    color: #888888;
+    font-size: 12px;
+    margin-top: 22px;
+}
+
+
+/*-------CELULAR-------*/
+
+@media (max-width: 768px) {
+
+    .carrossel {
+        height: 380px;
+    }
+
+    .legenda-foto {
+        padding: 22px;
+    }
+
+    .legenda-foto h2 {
+        font-size: 23px;
+    }
+
+    .seta-carrossel {
+        width: 35px;
+        height: 35px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .carrossel {
+        height: 300px;
+    }
+
+    .legenda-foto {
+        padding: 18px;
+    }
+
+    .legenda-foto h2 {
+        font-size: 20px;
+    }
+
+    .anterior {
+        left: 10px;
+    }
+
+    .proximo {
+        right: 10px;
+    }
+
+}
+
+/*-------GRID SOBRE MIM-------*/
+
+.sobre-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    grid-template-areas: "texto foto";
+    gap: 45px;
+    align-items: center;
+    width: 100%;
+}
+
+.foto-sobre {
+    grid-area: foto;
+    width: 100%;
+    max-width: 650px;
+}
+
+.foto-sobre img {
+    display: block;
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.texto-sobre {
+    grid-area: texto;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .sobre-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "foto"
+            "texto";
+        gap: 25px;
+    }
+
+    .foto-sobre img {
+        height: 300px;
+    }
+}
+
